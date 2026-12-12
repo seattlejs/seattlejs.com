@@ -1,5 +1,25 @@
 [
   {
+    "id": "fingerprint",
+    "name": "Fingerprint",
+    "url": "https://fingerprint.com/",
+    "copy": "Stop fraud and abuse without adding friction for real users.",
+    "image": "fingerprint.png"
+  },
+  {
+    "id": "cascadiajs",
+    "name": "CascadiaJS",
+    "url": "https://cascadiajs.com/",
+    "copy": "A Web + AI conference for the Pacific Northwest.",
+    "image": "cascadiajs.png"
+  },
+  {
+    "id": "coral-bricks",
+    "name": "Coral Bricks AI",
+    "url": "https://www.coralbricks.ai/",
+    "image": "coral-bricks.png"
+  },
+  {
     "id": "interledger-foundation",
     "name": "Interledger Foundation",
     "url": "https://interledger.org/",
