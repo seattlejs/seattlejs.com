@@ -52,17 +52,6 @@ const icons: Record<string, string> = {
     <path d="M18 14v6" />
     <path d="M15 17h6" />
   `,
-  terminal: `
-    <rect x="3" y="4" width="18" height="16" rx="2" />
-    <path d="m7 9 3 3-3 3" />
-    <path d="M13 15h4" />
-  `,
-  briefcase: `
-    <rect x="3" y="7" width="18" height="13" rx="2" />
-    <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-    <path d="M3 12h18" />
-    <path d="M10 12v2h4v-2" />
-  `,
 }
 
 const outcomes = [
@@ -85,28 +74,18 @@ const outcomes = [
 
 const packages = [
   {
-    name: 'Community Partner',
-    description:
-      'Best for brands that want consistent visibility with Seattle’s developer community.',
-    features: [
-      'Logo on the SeattleJS website sponsor wall',
-      'Logo and link on event pages',
-      'Newsletter mention',
-      'Social media shout-out',
-    ],
-  },
-  {
     name: 'Event Sponsor',
     description:
       'Best for companies launching a product, recruiting, or building local goodwill.',
     featured: true,
     features: [
-      'Everything in Community Partner',
+      'Logo and link on the website and event page',
+      'Newsletter and social media promotion',
       'Speaking slot for a relevant technical talk',
       'Table or demo space at the event',
       'Recognition as food & drink sponsor',
       'Job openings featured in event promotion',
-      'Post-event thank-you to attendees',
+      'Option to add a workshop or recruiting activation',
     ],
   },
   {
@@ -114,37 +93,13 @@ const packages = [
     description:
       'Best for teams that want to be part of the SeattleJS story all year.',
     features: [
-      'Top billing across all events',
+      'Top billing on the website and at every event',
+      'Logo and link on every event page',
       'Priority talk and workshop slots',
       'Quarterly newsletter features',
       'Recruiting presence at events',
       'Co-branded community content',
       'Priority renewal',
-    ],
-  },
-]
-
-const addOns = [
-  {
-    icon: 'terminal',
-    title: 'Workshop Partner',
-    description:
-      'Lead a 45–90 minute hands-on workshop for developers who want to go deep with your technology.',
-    points: [
-      'Targeted, technical audience',
-      'Promotion to the full SeattleJS community',
-      'Workshop registration and lead capture with consent',
-    ],
-  },
-  {
-    icon: 'briefcase',
-    title: 'Hiring Partner',
-    description:
-      'Make your open roles visible to developers who are already connected to the local community.',
-    points: [
-      'Job spotlight in the newsletter',
-      'Recruiting table at events',
-      'Open roles listed on the event page',
     ],
   },
 ]
@@ -427,52 +382,10 @@ const faqs = [
             ))
           }
         </div>
-        <div class="addons-grid">
-          {
-            addOns.map(addOn => (
-              <article class="addon-card">
-                <div class="addon-heading">
-                  <div class="icon-circle icon-circle-small">
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.8"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                      set:html={icons[addOn.icon]}
-                    />
-                  </div>
-                  <h3>{addOn.title}</h3>
-                </div>
-                <p>{addOn.description}</p>
-                <ul class="package-list">
-                  {addOn.points.map(point => (
-                    <li>
-                      <svg
-                        class="check-icon"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2.4"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="m5 12 4 4L19 6" />
-                      </svg>
-                      {point}
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            ))
-          }
-        </div>
         <p class="packages-note">
-          Custom packages and multi-event discounts are available. We’ll send
-          our current rate card and tailor a package to your goals.
+          Custom packages and multi-event discounts are available. Workshops and
+          recruiting activations can be added to either option. We’ll send our
+          current rate card and tailor a package to your goals.
         </p>
       </div>
     </section>
@@ -895,18 +808,6 @@ const faqs = [
     height: 22px;
   }
 
-  .icon-circle-small {
-    width: 36px;
-    height: 36px;
-    margin: 0;
-    flex: none;
-  }
-
-  .icon-circle-small svg {
-    width: 18px;
-    height: 18px;
-  }
-
   .audience-grid {
     display: grid;
     grid-template-columns: 1.1fr 0.9fr;
@@ -1006,9 +907,11 @@ const faqs = [
 
   .packages-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 24px;
     align-items: stretch;
+    max-width: 900px;
+    margin: 0 auto;
   }
 
   .package-card {
@@ -1084,36 +987,6 @@ const faqs = [
 
   .package-card.featured .check-icon {
     color: #c6dc6a;
-  }
-
-  .addons-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 24px;
-    margin-top: 24px;
-  }
-
-  .addon-card {
-    padding: 28px;
-    background: var(--tint);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-  }
-
-  .addon-card > p {
-    color: var(--muted);
-    font-size: 0.93rem;
-  }
-
-  .addon-heading {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 12px;
-  }
-
-  .addon-heading h3 {
-    margin: 0;
   }
 
   .packages-note {
@@ -1329,7 +1202,6 @@ const faqs = [
       height: 40px;
     }
 
-    .addons-grid,
     .steps-grid {
       grid-template-columns: 1fr;
     }
@@ -1453,13 +1325,18 @@ const faqs = [
       color: #333;
     }
 
-    .outcomes-grid,
-    .packages-grid {
+    .outcomes-grid {
       grid-template-columns: repeat(3, 1fr);
       gap: 12px;
     }
 
-    .addons-grid,
+    .packages-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      max-width: none;
+      margin: 0;
+    }
+
     .steps-grid {
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
@@ -1467,7 +1344,6 @@ const faqs = [
 
     .outcome-card,
     .package-card,
-    .addon-card,
     .step,
     .audience-card {
       break-inside: avoid;
